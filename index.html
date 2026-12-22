@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puncak Panorama — Wisata Alam 3D Interaktif</title>
+  <meta name="description" content="Jelajahi diorama pegunungan 3D interaktif, rute spot wisata, info tiket, dan panduan kunjungan wisata alam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Kanvas Latar 3D Fixed -->
+  <div id="canvas-stage" class="canvas-stage" aria-hidden="true"></div>
+  <div id="webgl-fallback" class="webgl-fallback hidden" aria-hidden="true"></div>
+
+  <!-- Navbar Pintar Mobile-First -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Navigasi Utama">
+      <a href="#hero" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19L9.5 7l4.5 7 3-4.5L21 19H3z"></path>
+          </svg>
+        </span>
+        <span id="nav-brand-name" class="brand-text">Memuat...</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#story-chapters" class="nav-item">Jelajah 3D</a>
+        <a href="#direktori-spot" class="nav-item">Daftar Spot</a>
+        <a href="#info-lokasi" class="nav-item">Lokasi</a>
+      </div>
+
+      <button type="button" id="btn-open-drawer" class="btn-menu-drawer" aria-label="Buka Menu Lainnya" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span class="btn-menu-label">Lainnya</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Drawer Menu Samping Kanan -->
+  <aside id="mobile-drawer" class="drawer-overlay hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="drawer-heading">Menu &amp; Pengaturan</h2>
+        <button type="button" id="btn-close-drawer" class="btn-icon-close" aria-label="Tutup Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-label">Navigasi Cepat</p>
+        <a href="#hero" class="drawer-link">Beranda Panorama</a>
+        <a href="#story-chapters" class="drawer-link">Perjalanan 3D Scrolling</a>
+        <a href="#direktori-spot" class="drawer-link">Cari &amp; Filter Spot</a>
+        <a href="#info-lokasi" class="drawer-link">Rute &amp; Kontak Pengelola</a>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-label">Performa &amp; Data</p>
+        <button type="button" id="btn-toggle-lite" class="drawer-action-btn">
+          <span>Mode Ringan 3D</span>
+          <span id="lite-mode-badge" class="pill-badge">Nonaktif</span>
+        </button>
+        <button type="button" id="btn-refresh-data" class="drawer-action-btn">
+          <span>Sinkronkan Ulang Data</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-label">Aksi Langsung</p>
+        <a id="drawer-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Buka Rute Google Maps</a>
+        <a id="drawer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-full">Chat WhatsApp Admin</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Indikator Progres Scroll Diorama (Desktop & Tablet) -->
+  <aside id="scroll-hud" class="scroll-hud" aria-label="Progres Eksplorasi 3D">
+    <div class="hud-track">
+      <div id="hud-progress-fill" class="hud-fill"></div>
+    </div>
+    <ul id="hud-dots" class="hud-dots"></ul>
+  </aside>
+
+  <!-- Konten Utama -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-card">
+        <div class="hero-badge-row">
+          <span id="hero-subjudul" class="eyebrow-badge">Memuat destinasi...</span>
+          <button type="button" id="btn-hero-lite" class="chip-toggle" title="Aktifkan Mode Ringan jika tampilan terasa berat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-xs">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span id="hero-lite-text">Mode Ringan</span>
+          </button>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">Memuat Informasi Wisata...</h1>
+        <p id="hero-tagline" class="hero-tagline"></p>
+        <p id="hero-desc" class="hero-desc"></p>
+
+        <!-- Grid 3 Kolom Ringkas (Anti-Tumpuk Vertikal) -->
+        <div class="metrics-grid" aria-label="Ringkasan Informasi Utama">
+          <div class="metric-card">
+            <span class="metric-label">Tiket Masuk</span>
+            <strong id="metric-tiket" class="metric-value">-</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Jam Buka</span>
+            <strong id="metric-jam" class="metric-value">-</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Ketinggian</span>
+            <strong id="metric-tinggi" class="metric-value">-</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#story-chapters" class="btn-primary">
+            <span>Mulai Jelajah 3D</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <a id="hero-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Rute Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Area Status Error (jika fetch gagal) -->
+    <section id="error-banner" class="error-banner hidden" role="alert">
+      <p id="error-message"></p>
+      <button type="button" id="btn-retry-load" class="btn-primary">Muat Ulang Data</button>
+    </section>
+
+    <!-- Zona Scroll Storytelling 3D (Diisi Dinamis dari Data) -->
+    <section id="story-chapters" class="story-section" aria-label="Perjalanan Spot Wisata 3D">
+      <div class="story-hint-bar">
+        <span>Scroll perlahan untuk menjelajahi setiap spot pada diorama 3D, atau klik pin berwarna di gunung.</span>
+      </div>
+      <div id="chapters-container" class="chapters-container"></div>
+    </section>
+
+    <!-- Zona Direktori Spot (Search, Filter & Pagination Murni Data Layer) -->
+    <section id="direktori-spot" class="directory-section">
+      <div class="directory-surface">
+        <div class="directory-header">
+          <div>
+            <span class="eyebrow-badge">Direktori Kawasan</span>
+            <h2 class="section-title">Semua Spot &amp; Fasilitas Wisata</h2>
+            <p class="section-subtitle">Cari spot, saring berdasarkan kategori, dan klik kartu untuk melihat rincian harga serta rute.</p>
+          </div>
+          <button type="button" id="btn-directory-refresh" class="btn-ghost" title="Perbarui data dari sumber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Refresh Data</span>
+          </button>
+        </div>
+
+        <form id="search-form" class="search-toolbar" role="search">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="search-icon" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-input" class="search-input" placeholder="Cari spot (contoh: pinus, tenda, kopi, foto)..." autocomplete="off">
+          </div>
+          <button type="submit" id="btn-search-submit" class="btn-primary">Cari</button>
+        </form>
+
+        <div id="category-filters" class="category-pills" role="tablist" aria-label="Filter Kategori Spot"></div>
+
+        <div id="directory-meta" class="directory-meta"></div>
+
+        <div id="spots-grid" class="spots-grid"></div>
+
+        <div class="pagination-bar">
+          <button type="button" id="btn-load-more" class="btn-secondary hidden">Muat Spot Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Info Lokasi & Kontak -->
+    <footer id="info-lokasi" class="location-footer">
+      <div class="footer-surface">
+        <div class="footer-grid">
+          <div>
+            <span class="eyebrow-badge">Informasi Kunjungan</span>
+            <h2 id="footer-title" class="section-title">Lokasi &amp; Layanan Pengunjung</h2>
+            <p id="footer-address" class="footer-address"></p>
+            <p id="footer-weather" class="footer-meta"></p>
+          </div>
+          <div class="footer-cta-group">
+            <a id="footer-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Buka Google Maps</span>
+            </a>
+            <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Hubungi Admin WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal Detail Spot Kustom (Tanpa Alert/Confirm Bawaan Browser) -->
+  <div id="spot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-spot-title" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-spot-code" class="modal-code"></span>
+          <h3 id="modal-spot-title" class="modal-title"></h3>
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-icon-close" aria-label="Tutup Detail Spot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-spot-desc" class="modal-desc"></p>
+
+      <!-- Tabel Spesifikasi Responsif (Fluid Typography & Anti-Teks Kepotong) -->
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Kategori</th>
+              <td id="modal-spot-category"></td>
+            </tr>
+            <tr>
+              <th>Status Operasional</th>
+              <td id="modal-spot-status"></td>
+            </tr>
+            <tr>
+              <th>Tiket Spot Tambahan</th>
+              <td id="modal-spot-price"></td>
+            </tr>
+            <tr>
+              <th>Jam Akses Spot</th>
+              <td id="modal-spot-hours"></td>
+            </tr>
+            <tr>
+              <th>Tingkat Akses</th>
+              <td id="modal-spot-access"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-facilities-block">
+        <span class="drawer-label">Fasilitas Tersedia</span>
+        <div id="modal-spot-facilities" class="facilities-list"></div>
+      </div>
+
+      <div class="modal-actions">
+        <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Rute Google Maps</a>
+        <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald">Tanya Spot via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Kustom -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

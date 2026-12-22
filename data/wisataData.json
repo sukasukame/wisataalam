@@ -1,0 +1,138 @@
+{
+  "destinasi": {
+    "id": "DEST-202612-001",
+    "namaDestinasi": "Puncak Panorama",
+    "subjudul": "Kawasan Ekowisata Pegunungan",
+    "tagline": "Menyusuri Rimba Pinus hingga Puncak Kawah dalam Satu Perjalanan Visual",
+    "deskripsiSingkat": "Destinasi alam terpadu di ketinggian 1.850 mdpl dengan lima zona eksplorasi, mulai dari hutan pinus yang teduh, jembatan gantung berkabut, telaga lembah, hingga gardu pandang matahari terbit.",
+    "hargaTiketUtama": 25000,
+    "jamOperasional": "05:00 - 17:30 WIB",
+    "ketinggianMdpl": 1850,
+    "suhuRataRata": "16° - 22° C",
+    "nomorWhatsapp": "6281234567890",
+    "urlGoogleMaps": "https://maps.google.com/?q=-7.2045,110.3412",
+    "alamatSingkat": "Jl. Raya Lereng Selatan Km. 12, Kawasan Hutan Lindung"
+  },
+  "spots": [
+    {
+      "id": "SPOT-202612-001",
+      "urutanChapter": 1,
+      "namaSpot": "Gerbang Rimba Pinus",
+      "kategori": "Alam",
+      "ringkasan": "Pintu masuk kawasan dengan lorong pohon pinus berusia puluhan tahun dan jalur batu alam yang landai.",
+      "deskripsiLengkap": "Zona penyambut di kaki lereng dengan udara segar khas hutan pinus. Jalur pejalan kaki tertata rapi dengan papan informasi flora lokal serta area istirahat keluarga sebelum menanjak ke zona tengah.",
+      "hargaTambahan": 0,
+      "jamSpot": "05:00 - 17:30 WIB",
+      "aksesibilitas": "Mudah (Ramah Anak & Lansia)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Area Parkir Luas", "Toilet Bersih", "Pusat Informasi", "Mushola"],
+      "koordinat3D": {
+        "marker": [-3.6, 0.7, 3.8],
+        "cameraPos": [-5.2, 3.1, 8.6],
+        "lookAt": [-2.2, 0.9, 2.5],
+        "rotY": -0.25
+      },
+      "warnaAksen": "#059669"
+    },
+    {
+      "id": "SPOT-202612-002",
+      "urutanChapter": 2,
+      "namaSpot": "Jembatan Kabut Lembah",
+      "kategori": "Foto",
+      "ringkasan": "Jembatan kayu dan baja sepanjang 65 meter yang melintasi jurang hijau berselimut kabut pagi.",
+      "deskripsiLengkap": "Salah satu titik paling ikonik untuk menikmati pemandangan lembah dari ketinggian menengah. Konstruksi dilengkapi pagar pengaman ganda dan pembatasan kapasitas demi kenyamanan berfoto.",
+      "hargaTambahan": 10000,
+      "jamSpot": "05:30 - 17:00 WIB",
+      "aksesibilitas": "Sedang (Tangga Batu 120 Anak Tangga)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Petugas Keamanan", "Spot Foto Resmi", "Loker Barang"],
+      "koordinat3D": {
+        "marker": [-1.2, 1.85, 1.4],
+        "cameraPos": [-4.4, 3.9, 5.4],
+        "lookAt": [-0.6, 1.7, 0.9],
+        "rotY": 0.15
+      },
+      "warnaAksen": "#0284C7"
+    },
+    {
+      "id": "SPOT-202612-003",
+      "urutanChapter": 3,
+      "namaSpot": "Telaga Embun Sunyi",
+      "kategori": "Alam",
+      "ringkasan": "Cekungan danau alami berair jernih yang memantulkan siluet punggungan gunung di sisi timur.",
+      "deskripsiLengkap": "Telaga tenang di tengah cekungan lereng yang dikelilingi dek kayu tepi air. Pengunjung dapat duduk santai, menikmati minuman hangat di kedai tepi danau, atau menyewa perahu dayung kayu.",
+      "hargaTambahan": 15000,
+      "jamSpot": "06:00 - 17:00 WIB",
+      "aksesibilitas": "Mudah - Sedang (Jalur Setapak Datar)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Dek Kayu Tepi Danau", "Perahu Dayung", "Kedai Kopi Lereng"],
+      "koordinat3D": {
+        "marker": [2.7, 0.95, 2.2],
+        "cameraPos": [6.4, 3.0, 6.2],
+        "lookAt": [1.8, 1.0, 1.4],
+        "rotY": 0.55
+      },
+      "warnaAksen": "#0D9488"
+    },
+    {
+      "id": "SPOT-202612-004",
+      "urutanChapter": 4,
+      "namaSpot": "Bukit Tenda & Kedai Senja",
+      "kategori": "Camping",
+      "ringkasan": "Padang rumput bertingkat menghadap cakrawala barat, ideal untuk berkemah dan menikmati kuliner hangat.",
+      "deskripsiLengkap": "Area perkemahan teratur dengan kapasitas 35 tapak tenda berdrainase baik. Tersedia penyewaan peralatan camping lengkap serta kedai sajian tradisional hangat hingga malam bagi tamu berkemah.",
+      "hargaTambahan": 35000,
+      "jamSpot": "24 Jam (Khusus Camping)",
+      "aksesibilitas": "Sedang (Trek Tanah Padat 15 Menit)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Tapak Tenda", "Listrik & Air Bersih", "Sewa Tenda", "Kedai Kuliner"],
+      "koordinat3D": {
+        "marker": [2.1, 2.45, -1.9],
+        "cameraPos": [6.2, 4.4, -4.6],
+        "lookAt": [1.2, 2.2, -1.2],
+        "rotY": 1.15
+      },
+      "warnaAksen": "#D97706"
+    },
+    {
+      "id": "SPOT-202612-005",
+      "urutanChapter": 5,
+      "namaSpot": "Gardu Pandang Puncak Panorama",
+      "kategori": "Foto",
+      "ringkasan": "Titik tertinggi kawasan di 1.850 mdpl dengan dek kaca pandang 360 derajat menghadap lautan awan.",
+      "deskripsiLengkap": "Puncak perjalanan di kawasan Puncak Panorama. Dari gardu pandang utama, pengunjung dapat menyaksikan matahari terbit di balik barisan gunung tetangga serta melihat keseluruhan lanskap hutan di bawahnya.",
+      "hargaTambahan": 15000,
+      "jamSpot": "05:00 - 17:00 WIB",
+      "aksesibilitas": "Menantang (Trek Menanjak 25 Menit)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Dek Pandang 360°", "Teropong Panorama", "Pos P3K", "Shelter Hujan"],
+      "koordinat3D": {
+        "marker": [0.0, 4.15, -0.2],
+        "cameraPos": [0.4, 6.2, 5.8],
+        "lookAt": [0.0, 3.6, -0.2],
+        "rotY": 1.85
+      },
+      "warnaAksen": "#0F172A"
+    },
+    {
+      "id": "SPOT-202612-006",
+      "urutanChapter": 6,
+      "namaSpot": "Warung Kabut & Kuliner Lokal",
+      "kategori": "Kuliner",
+      "ringkasan": "Sentra sajian kopi seduh lereng, jahe hangat, dan kudapan tradisional dengan teras menghadap lembah.",
+      "deskripsiLengkap": "Berada di persimpangan jalur turun dari puncak menuju telaga. Cocok untuk memulihkan tenaga setelah mendaki sambil mencicipi kopi arabika lokal dan mendoan hangat.",
+      "hargaTambahan": 0,
+      "jamSpot": "06:30 - 18:00 WIB",
+      "aksesibilitas": "Mudah (Dekat Area Tengah)",
+      "statusBuka": "Buka",
+      "fasilitas": ["Area Duduk Terbuka", "Stopkontak", "Pembayaran QRIS"],
+      "koordinat3D": {
+        "marker": [-2.1, 1.35, -2.1],
+        "cameraPos": [-5.8, 3.2, -4.2],
+        "lookAt": [-1.4, 1.4, -1.5],
+        "rotY": 2.4
+      },
+      "warnaAksen": "#B45309"
+    }
+  ]
+}
